@@ -1,0 +1,18 @@
+# Vaultwarden : serveur compatible Bitwarden pour vos mots de passe.
+# Le coffre-fort web exige le HTTPS (sauf depuis localhost) : placez-le derrière Caddy.
+services:
+  vaultwarden:
+    image: vaultwarden/server:1.34.3
+    container_name: vaultwarden
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:80"
+    environment:
+      DOMAIN: ${DOMAINE_URL}
+      SIGNUPS_ALLOWED: ${SIGNUPS_ALLOWED:-true}
+      TZ: ${TZ:-Europe/Paris}
+    volumes:
+      - vaultwarden_data:/data
+
+volumes:
+  vaultwarden_data:

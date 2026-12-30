@@ -1,0 +1,7 @@
+# Les vrais fichiers .env contiennent des secrets : ils ne sont jamais publiés.
+.env
+**/.env
+*.pem
+*.key
+# Texte source du README.md (assemblé par publier_depot.sh) : ne pas publier un doublon.
+README_texte.md

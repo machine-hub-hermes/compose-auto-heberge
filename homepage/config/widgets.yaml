@@ -1,0 +1,9 @@
+# Widgets de l'en-tête : ressources de la machine et heure.
+- resources:
+    cpu: true
+    memory: true
+    disk: /
+- datetime:
+    text_size: xl
+    format:
+      timeStyle: short

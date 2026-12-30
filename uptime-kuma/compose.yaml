@@ -1,0 +1,18 @@
+# Uptime Kuma : surveille vos services et vous alerte quand l'un d'eux tombe.
+# Le conteneur utilise le réseau de la machine (network_mode: host), comme Caddy : il peut ainsi sonder les autres
+# services du pack sur 127.0.0.1:PORT. UPTIME_KUMA_HOST=127.0.0.1 le garde fermé au réseau (port 3001 local seulement).
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:1.23.16
+    container_name: uptime-kuma
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      UPTIME_KUMA_HOST: 127.0.0.1
+      UPTIME_KUMA_PORT: 3001
+      TZ: ${TZ:-Europe/Paris}
+    volumes:
+      - uptime_kuma_data:/app/data
+
+volumes:
+  uptime_kuma_data:

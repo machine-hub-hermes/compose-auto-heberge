@@ -1,0 +1,26 @@
+# Caddyfile : un bloc par service. Les ports sont ceux des autres services du pack (127.0.0.1:PORT).
+# Pour activer un service, retirez les # devant son bloc, puis : docker compose exec -w /etc/caddy caddy caddy reload
+# Sans nom de domaine (réseau local seulement) : remplacez le nom du bloc par kuma.maison.lan et ajoutez la ligne  tls internal
+{
+	email {$EMAIL_ACME}
+}
+
+kuma.{$DOMAINE} {
+	reverse_proxy 127.0.0.1:3001
+}
+
+vault.{$DOMAINE} {
+	reverse_proxy 127.0.0.1:8081
+}
+
+# cloud.{$DOMAINE} {
+# 	reverse_proxy 127.0.0.1:8082
+# }
+
+# git.{$DOMAINE} {
+# 	reverse_proxy 127.0.0.1:3002
+# }
+
+# films.{$DOMAINE} {
+# 	reverse_proxy 127.0.0.1:8096
+# }

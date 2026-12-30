@@ -1,0 +1,54 @@
+name: valider
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pinned image versions / images a version fixe
+        run: |
+          if grep -rnE '^[[:space:]]*image:.*:latest|^[[:space:]]*image: *[^:[:space:]]+$' --include=compose.yaml . ; then
+            echo "An image has no pinned version / une image n'a pas de version fixe."
+            exit 1
+          fi
+          echo "All images are pinned / toutes les images ont une version fixe."
+
+      - name: Caddyfile syntax / syntaxe du Caddyfile
+        run: |
+          img=$(sed -n 's/^[[:space:]]*image:[[:space:]]*//p' caddy/compose.yaml | head -1)
+          docker run --rm -e DOMAINE=example.com -e EMAIL_ACME=admin@example.com \
+            -v "$PWD/caddy/Caddyfile:/etc/caddy/Caddyfile:ro" "$img" \
+            caddy adapt --config /etc/caddy/Caddyfile --adapter caddyfile > /dev/null
+          echo "OK Caddyfile"
+
+      - name: YAML syntax of config files / syntaxe YAML des fichiers de configuration
+        run: |
+          for f in */config/*.yaml; do
+            [ -f "$f" ] || continue
+            docker run --rm -v "$PWD:/workdir:ro" mikefarah/yq:4 eval '.' "$f" > /dev/null
+            echo "OK $f"
+          done
+
+      - name: docker compose config, every service / chaque service
+        run: |
+          set -eu
+          docker compose version
+          for d in */; do
+            d="${d%/}"
+            [ -f "$d/compose.yaml" ] || continue
+            cp "$d/.env.exemple" "$d/.env"
+            (cd "$d" && docker compose config -q)
+            rm -f "$d/.env"
+            echo "OK $d"
+          done

@@ -1,0 +1,20 @@
+# Caddy : reverse proxy avec HTTPS automatique (certificats Let's Encrypt).
+# Le conteneur utilise le réseau de la machine (network_mode: host) pour joindre les autres services sur 127.0.0.1.
+# Il écoute donc directement les ports 80 et 443 de la machine.
+services:
+  caddy:
+    image: caddy:2.10.2
+    container_name: caddy
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      DOMAINE: ${DOMAINE}
+      EMAIL_ACME: ${EMAIL_ACME}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

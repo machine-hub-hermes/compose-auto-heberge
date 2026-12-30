@@ -1,0 +1,8 @@
+# Vos services : un groupe, puis un bloc par service (modifiez les adresses).
+- Mes services:
+    - Uptime Kuma:
+        href: https://kuma.example.com
+        description: Surveillance des services
+    - Vaultwarden:
+        href: https://vault.example.com
+        description: Mots de passe

@@ -1,0 +1,13 @@
+# Homepage : une page d'accueil qui rassemble les liens vers vos services. Se configure avec les fichiers du dossier config/.
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:v1.2.0
+    container_name: homepage
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3003:3000"
+    environment:
+      HOMEPAGE_ALLOWED_HOSTS: ${HOTES_AUTORISES}
+      TZ: ${TZ:-Europe/Paris}
+    volumes:
+      - ./config:/app/config
